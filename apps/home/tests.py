@@ -9,3 +9,12 @@ class HomeTests(SimpleTestCase):
         self.assertContains(response, 'dir="rtl"')
         self.assertContains(response, '/static/css/output.css')
         self.assertContains(response, 'توسا')
+
+    def test_landing_sections(self):
+        response = self.client.get(reverse("home"))
+        for section in ("services", "process", "business", "faq"):
+            self.assertContains(response, f'id="{section}"')
+            self.assertContains(response, f'href="#{section}"')
+        for image in ("hero", "process", "business", "faq"):
+            self.assertContains(response, f"/static/images/{image}.jpeg")
+        self.assertContains(response, "<summary>", count=4)

@@ -1,6 +1,101 @@
 {% extends "base.html" %}
+{% load static %}
+{% block title %}توسا | استودیوی برندینگ با هوش مصنوعی{% endblock %}
 {% block content %}
-<main class="grid min-h-screen place-items-center bg-stone-50 text-stone-900">
-  <h1 class="text-5xl font-bold">توسا</h1>
+<a href="#services" class="sr-only focus:not-sr-only">رفتن به محتوا</a>
+<header id="top">
+  <div class="wrap flex items-center justify-between">
+    <a class="brand" href="#top" aria-label="توسا">
+      <svg viewBox="0 0 42 42" aria-hidden="true">
+        <defs><linearGradient id="logo" x2="1" y2="1"><stop stop-color="#66eeff"/><stop offset=".55" stop-color="#886aff"/><stop offset="1" stop-color="#fa88db"/></linearGradient></defs>
+        <path d="M9 10Q9 3 16 7L35 18Q40 21 35 25L16 36Q9 40 9 32Z" fill="none" stroke="url(#logo)" stroke-width="7" stroke-linejoin="round"/>
+        <circle cx="9" cy="21" r="4" fill="white"/>
+      </svg>Toosa
+    </a>
+    <button class="menu" aria-label="فهرست" aria-expanded="false" aria-controls="links">☰</button>
+    <nav id="links">
+      <a href="#services">خدمات توسا</a><a href="#process">مراحل کار</a>
+      <a href="#business">راهکارها</a><a href="#faq">سوالات متداول</a>
+    </nav>
+    <button class="action" data-start>شروع پروژه <span>←</span></button>
+  </div>
+</header>
+<main>
+<section id="services">
+  <div class="scene wrap">
+    <img src="{% static 'images/hero.jpeg' %}" width="1344" height="756" alt="کاراکتر سه‌بعدی توسا میان حلقه‌های فیلم و محصولات برند" fetchpriority="high">
+    <div class="copy">
+      <div class="label">✦ &nbsp; استودیوی خلاق توسا</div>
+      <h1>به برندت جان بده<br><em>با هوش مصنوعی</em></h1>
+      <p>از طراحی کاراکتر تا ساخت ویدیو و محتوای شبکه‌های اجتماعی، توسا داستان برندت رو با یک هویت یکپارچه روایت می‌کنه.</p>
+      <div class="flex flex-wrap gap-3">
+        <button class="action" data-start>شروع پروژه <span>←</span></button>
+        <a class="secondary" href="#process">توسا چطور کار می‌کنه؟ <span>↓</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="features wrap grid sm:grid-cols-2 lg:grid-cols-4">
+    <article>
+      <svg viewBox="0 0 32 32"><path d="M5 15Q5 6 16 6T27 15V20Q27 28 16 28T5 20ZM16 6V2M2 16V21M30 16V21M11 15V17M21 15V17M13 22Q16 24 19 22"/></svg>
+      <h2>شخصیت برند</h2><p>طراحی و جان‌بخشی به مسکات اختصاصی برندت</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 32 32"><path d="M4 13H28V26Q28 28 26 28H6Q4 28 4 26ZM4 13L3 7L26 2L28 8ZM10 6L14 11M19 4L23 9M14 17L20 20L14 24Z"/></svg>
+      <h2>داستان و صدا</h2><p>نوشتن سناریو، طراحی استوری‌بورد و صداگذاری هوشمند</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 32 32"><rect x="8" y="3" width="16" height="26" rx="4"/><path d="M14 11L20 15L14 19ZM14 25H18M3 9V23M29 9V23"/></svg>
+      <h2>کیت شبکه‌های اجتماعی</h2><p>ریلز، استوری و بنر متحرک در اندازه‌های مناسب هر رسانه</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 32 32"><path d="M16 3C-1 3 -2 29 16 29C24 29 13 20 24 20C34 20 29 3 16 3Z"/><circle cx="10" cy="12" r="1.5"/><circle cx="17" cy="9" r="1.5"/><circle cx="23" cy="13" r="1.5"/><circle cx="9" cy="19" r="1.5"/></svg>
+      <h2>هویت بصری یکپارچه</h2><p>حفظ رنگ، فونت و سبک برندت در همهٔ خروجی‌ها</p>
+    </article>
+  </div>
+</section>
+<section class="scene wrap reverse" id="process">
+  <img loading="lazy" src="{% static 'images/process.jpeg' %}" width="1344" height="756" alt="چهار مرحله از بارگذاری فایل تا تحویل ویدیو">
+  <div class="copy">
+    <h2>از ایده تا انتشار <em>در چهار قدم</em></h2>
+    <ol>
+      <li>لینک سایت، لوگو یا بریف برندت رو به توسا بده.</li>
+      <li>سبک تصویر و لحن کمپین رو انتخاب کن.</li>
+      <li>پیش‌نمایش رو ببین و صحنه‌ها رو اصلاح کن.</li>
+      <li>فایل‌های آمادهٔ انتشار رو در ابعاد مختلف تحویل بگیر.</li>
+    </ol>
+  </div>
+</section>
+<section class="scene wrap" id="business">
+  <img loading="lazy" src="{% static 'images/business.jpeg' %}" width="1344" height="756" alt="دو صاحب کسب‌وکار کنار فروشگاه و نمودار رشد">
+  <div class="copy">
+    <h2>توسا برای <em>کسب‌وکار تو</em></h2>
+    <h3>کسب‌وکارهای نوپا</h3><p>با یک ویدیوی کوتاه و کم‌هزینه، محصولت رو سریع به اولین مشتری‌ها معرفی کن.</p>
+    <h3>برندهای در حال رشد</h3><p>برای هر کمپین فصلی، از یک ایده چندین ریلز و استوری هماهنگ بساز.</p>
+    <h3>آژانس‌های تبلیغاتی</h3><p>محتوای چند مشتری رو به‌صورت انبوه تولید کن و با نام آژانس خودت تحویل بده (White-label).</p>
+  </div>
+</section>
+<section class="scene wrap reverse" id="faq">
+  <img loading="lazy" src="{% static 'images/faq.jpeg' %}" width="1344" height="756" alt="شخصیت توسا کنار علامت سؤال و حلقهٔ فیلم">
+  <div class="copy">
+    <h2>سوالات <em>متداول</em></h2>
+    <details><summary>تحویل پروژه چقدر زمان می‌بره؟</summary><p>زمان تحویل به تعداد صحنه‌ها، مدت ویدیو و حجم اصلاحات بستگی داره. برای زمان‌بندی دقیق، این موارد رو در بریف بنویس.</p></details>
+    <details><summary>می‌تونم از خروجی‌ها استفادهٔ تجاری کنم؟</summary><p>حق استفادهٔ تجاری و مالکیت فایل‌ها به قرارداد پروژه بستگی داره. قبل از انتشار، مجوز استفاده از تصویر، موسیقی و صدا رو هم بررسی کن.</p></details>
+    <details><summary>بعد از پیش‌نمایش می‌تونم ویدیو رو ویرایش کنم؟</summary><p>بله، می‌تونی برای هر صحنه تغییر متن، تصویر یا صدا رو درخواست کنی. تعداد دورهای اصلاح به توافق پروژه بستگی داره.</p></details>
+    <details><summary>ظاهر کاراکتر برندم قابل تغییره؟</summary><p>بله، می‌تونی رنگ، لباس و حالت‌های چهره رو تغییر بدی. بازطراحی کامل شخصیت ممکنه زمان بیشتری ببره.</p></details>
+  </div>
+</section>
 </main>
+<footer class="wrap flex justify-between"><strong>توسا</strong><a href="#top">بازگشت به بالا ↑</a></footer>
+<dialog aria-labelledby="brief-heading">
+  <form>
+    <button type="button" class="close" aria-label="بستن">×</button>
+    <h2 id="brief-heading">بریف پروژه</h2>
+    <p>بریف رو برای هماهنگی با تیم تولید دانلود کن. اطلاعاتت جایی ارسال نمی‌شه.</p>
+    <label>نام برند یا لینک سایت<input required name="brand" dir="auto"></label>
+    <label>سبک و لحن کمپین<input name="style" placeholder="مثلاً سه‌بعدی و صمیمی"></label>
+    <label>هدف و خروجی‌های مورد نیاز<textarea name="goal" required placeholder="مثلاً سه ریلز برای معرفی محصول جدید"></textarea></label>
+    <button class="action">دانلود بریف</button>
+  </form>
+</dialog>
+<script src="{% static 'home.js' %}" defer></script>
 {% endblock %}
