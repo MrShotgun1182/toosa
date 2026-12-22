@@ -152,3 +152,6 @@ input,textarea { border:1px solid #8793a4; padding:10px; border-radius:6px; back
   .cinema .panel-order { align-items:stretch }
   .cinema .panel-order p { max-width:none }
 }
+@media(min-width:851px) {
+  .cinema #process .panel-process img { width:47% }
+}
