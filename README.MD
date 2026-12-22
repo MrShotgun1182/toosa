@@ -21,5 +21,5 @@ Defaults are for local development. For deployment set DJANGO_DEBUG=0, provide a
 ## Animation orders
 
 After migrations, run `python manage.py createsuperuser` for the first administrator.
-Customers submit requests at `/#order`. Open `/admin/home/animationorder/` to search and review them.
+Customers submit requests at `/order/`. Open `/admin/home/animationorder/` to search and review them.
 Staff need the view permission for AnimationOrder and the change permission to mark requests reviewed.

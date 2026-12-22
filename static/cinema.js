@@ -1,6 +1,6 @@
 // Native scrolling keeps touch, keyboard, anchor links and history available.
 const panels = [...document.querySelectorAll('main > section, footer')];
-const names = ['آغاز', 'خدمات', 'مراحل کار', 'راهکارها', 'پرسش‌ها', 'سفارش', 'ارتباط'];
+const names = ['آغاز', 'خدمات', 'مراحل کار', 'راهکارها', 'پرسش‌ها', 'ارتباط'];
 document.querySelectorAll('a[href="#top"]').forEach(link => link.href = '#intro');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const bar = document.createElement('div');
@@ -43,7 +43,7 @@ function update() {
       if (i === active) link.setAttribute('aria-current', 'step');
       else link.removeAttribute('aria-current');
     });
-    caption.textContent = (active+1).toLocaleString('fa') + ' / ۷  ·  ' + names[active];
+    caption.textContent = (active+1).toLocaleString('fa') + ' / ' + panels.length.toLocaleString('fa') + '  ·  ' + names[active];
     next.href = '#' + stops[(active+1) % stops.length].id;
     next.textContent = active === stops.length-1 ? 'آغاز ↑' : 'بعدی ↓';
   }

@@ -13,6 +13,14 @@ class HomeTests(SimpleTestCase):
         self.assertContains(response, '/static/css/output.css')
         self.assertContains(response, 'توصا')
 
+    def test_order_page(self):
+        home = self.client.get(reverse("home"))
+        self.assertNotContains(home, "<form")
+        self.assertContains(home, f'href="{reverse("order")}"')
+        page = self.client.get(reverse("order"))
+        self.assertContains(page, "id_phone")
+        self.assertNotContains(page, "cinema.js")
+
     def test_landing_sections(self):
         response = self.client.get(reverse("home"))
         for section in ("services", "process", "business", "faq"):
@@ -27,14 +35,14 @@ class OrderTests(TestCase):
     data = {"name": "آزمایشی", "phone": "۰۹۱۲ ۱۲۳ ۴۵۶۷", "description": "معرفی محصول"}
 
     def test_submission(self):
-        response = self.client.post("/", {**self.data, "reviewed": "on"}, follow=True)
+        response = self.client.post(reverse("order"), {**self.data, "reviewed": "on"}, follow=True)
         self.assertContains(response, "سفارشت ثبت شد")
         order = AnimationOrder.objects.get()
         self.assertEqual(order.phone, "09121234567")
         self.assertFalse(order.reviewed)
 
     def test_invalid_phone(self):
-        response = self.client.post("/", {**self.data, "phone": "abc"})
+        response = self.client.post(reverse("order"), {**self.data, "phone": "abc"})
         self.assertContains(response, "۸ تا ۱۵ رقم")
         self.assertFalse(AnimationOrder.objects.exists())
 

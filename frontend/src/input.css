@@ -73,12 +73,12 @@ input,textarea { border:1px solid #8793a4; padding:10px; border-radius:6px; back
   article svg { grid-row:span 2 }
   footer { font-size:14px }
 }
-:is(#order,.panel-order) { align-items:start; scroll-margin-top:12px }
-:is(#order,.panel-order) p { max-width:43ch }
-:is(#order,.panel-order) form { margin-top:10px }
-:is(#order,.panel-order) label { margin:0 }
-:is(#order,.panel-order) input,:is(#order,.panel-order) textarea { background:#0c192c; margin:6px 0 18px }
-:is(#order,.panel-order) [role=status],.brief-link { color:var(--gold); margin-block:18px }
+#order { align-items:start; scroll-margin-top:12px }
+#order p { max-width:43ch }
+#order form { margin-top:10px }
+#order label { margin:0 }
+#order input,#order textarea { background:#0c192c; margin:6px 0 18px }
+#order [role=status],.brief-link { color:var(--gold); margin-block:18px }
 .brief-link { text-decoration:underline; text-underline-offset:5px; min-height:44px }
 .errorlist { color:#ffb4a7; margin-bottom:14px }
 .errorlist li { list-style:none; color:inherit; padding:0 }
@@ -144,14 +144,16 @@ input,textarea { border:1px solid #8793a4; padding:10px; border-radius:6px; back
   .cinema .panel { transition:none }
 }
 .cinema .hero .wrap,.cinema .features { margin-block:0 }
-.cinema .panel-order { align-items:center }
 @media(min-width:851px) and (max-width:1150px) {
   .cinema .hero p { max-width:56vw }
 }
 @media(max-width:850px) {
-  .cinema .panel-order { align-items:stretch }
-  .cinema .panel-order p { max-width:none }
 }
 @media(min-width:851px) {
   .cinema #process .panel-process img { width:47% }
+}
+#order h1 { font-size:clamp(26px,3vw,40px); margin-bottom:16px }
+@media(max-width:420px) {
+  header .brand { width:82px }
+  header .action { font-size:12px; padding-inline:6px }
 }

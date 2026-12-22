@@ -13,7 +13,7 @@
       <a href="#services">خدمات توصا</a><a href="#process">مراحل کار</a>
       <a href="#business">راهکارها</a><a href="#faq">سوالات متداول</a>
     </nav>
-    <a class="action" href="#order">سفارش انیمیشن <span>←</span></a>
+    <a class="action" href="{% url 'order' %}">سفارش انیمیشن شخصی <span>←</span></a>
   </div>
 </header>
 <main id="content">
@@ -24,7 +24,7 @@
     <h1>توصا، <em>داستان‌هایی فراتر از مرزها</em></h1>
     <p>از طراحی شخصیت تا ساخت انیمیشن با هوش مصنوعی، داستان برندت رو به تصویر می‌کشیم.</p>
     <div class="flex flex-wrap justify-center gap-4">
-      <a class="action" href="#order">سفارش انیمیشن <span>←</span></a>
+      <a class="action" href="{% url 'order' %}">سفارش انیمیشن شخصی <span>←</span></a>
       <a class="secondary" href="#process">مراحل ساخت <span>↓</span></a>
     </div>
   </div>
@@ -81,24 +81,6 @@
     <details><summary>ظاهر کاراکتر برندم قابل تغییره؟</summary><p>بله، می‌تونی رنگ، لباس و حالت‌های چهره رو تغییر بدی. بازطراحی کامل شخصیت ممکنه زمان بیشتری ببره.</p></details>
   </div>
 </section>
-<section id="order" class="scene wrap">
-  <div>
-    <h2>سفارش <em>انیمیشن اختصاصی</em></h2>
-    <p>ایده‌ات رو در چند جمله بنویس. تیم توصا برای بررسی جزئیات، هزینه و زمان ساخت باهات تماس می‌گیره.</p>
-    <button class="brief-link" data-start>نوشتن و دانلود بریف برای خودم ↓</button>
-  </div>
-  <form method="post" action="{% url 'home' %}#order">
-    {% csrf_token %}
-    {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
-    {{ order_form.non_field_errors }}
-    {% for field in order_form %}
-      {{ field.label_tag }}
-      {{ field }}
-      {{ field.errors }}
-    {% endfor %}
-    <button class="action">ثبت درخواست</button>
-  </form>
-</section>
 </main>
 <footer class="wrap">
   <img class="final-logo" src="{% static 'images/logo.jpeg' %}" width="1600" height="800" alt="توصا">
@@ -116,17 +98,6 @@
   </div>
   <a href="#top">بازگشت به بالا ↑</a>
 </footer>
-<dialog aria-labelledby="brief-heading">
-  <form>
-    <button type="button" class="close" aria-label="بستن">×</button>
-    <h2 id="brief-heading">بریف پروژه</h2>
-    <p>بریف رو برای هماهنگی با تیم تولید دانلود کن. اطلاعاتت جایی ارسال نمی‌شه.</p>
-    <label>نام برند یا لینک سایت<input required name="brand" dir="auto"></label>
-    <label>سبک و لحن کمپین<input name="style" placeholder="مثلاً سه‌بعدی و صمیمی"></label>
-    <label>هدف و خروجی‌های مورد نیاز<textarea name="goal" required placeholder="مثلاً سه ریلز برای معرفی محصول جدید"></textarea></label>
-    <button class="action">دانلود بریف</button>
-  </form>
-</dialog>
 <script type="module" src="{% static 'cinema.js' %}"></script>
 <script src="{% static 'home.js' %}" defer></script>
 {% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}سفارش انیمیشن شخصی | توصا{% endblock %}
+{% block content %}
+<header>
+  <div class="wrap flex items-center justify-between">
+    <a class="brand" href="{% url 'home' %}"><img src="{% static 'images/logo.jpeg' %}" width="1600" height="800" alt="توصا"></a>
+    <a href="{% url 'home' %}">بازگشت به صفحه اصلی ←</a>
+  </div>
+</header>
+<main id="order" class="scene wrap">
+  <div>
+    <h1>سفارش <em>انیمیشن شخصی</em></h1>
+    <p>ایده‌ات رو در چند جمله بنویس. تیم توصا برای بررسی جزئیات، هزینه و زمان ساخت باهات تماس می‌گیره.</p>
+    <button class="brief-link" data-start>نوشتن و دانلود بریف برای خودم ↓</button>
+  </div>
+  <form method="post" action="{% url 'order' %}">
+    {% csrf_token %}
+    {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+    {{ order_form.non_field_errors }}
+    {% for field in order_form %}
+      {{ field.label_tag }}
+      {{ field }}
+      {{ field.errors }}
+    {% endfor %}
+    <button class="action">ثبت درخواست</button>
+  </form>
+</main>
+<dialog aria-labelledby="brief-heading">
+  <form>
+    <button type="button" class="close" aria-label="بستن">×</button>
+    <h2 id="brief-heading">بریف پروژه</h2>
+    <p>بریف رو برای هماهنگی با تیم تولید دانلود کن. اطلاعاتت جایی ارسال نمی‌شه.</p>
+    <label>نام برند یا لینک سایت<input required name="brand" dir="auto"></label>
+    <label>سبک و لحن کمپین<input name="style" placeholder="مثلاً سه‌بعدی و صمیمی"></label>
+    <label>هدف و خروجی‌های مورد نیاز<textarea name="goal" required placeholder="مثلاً سه ریلز برای معرفی محصول جدید"></textarea></label>
+    <button class="action">دانلود بریف</button>
+  </form>
+</dialog>
+<script src="{% static 'brief.js' %}" defer></script>
+{% endblock %}
