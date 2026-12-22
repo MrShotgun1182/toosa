@@ -8,13 +8,13 @@ class HomeTests(SimpleTestCase):
         self.assertTemplateUsed(response, "home/index.html")
         self.assertContains(response, 'dir="rtl"')
         self.assertContains(response, '/static/css/output.css')
-        self.assertContains(response, 'توسا')
+        self.assertContains(response, 'توصا')
 
     def test_landing_sections(self):
         response = self.client.get(reverse("home"))
         for section in ("services", "process", "business", "faq"):
             self.assertContains(response, f'id="{section}"')
             self.assertContains(response, f'href="#{section}"')
-        for image in ("hero", "process", "business", "faq"):
+        for image in ("studio", "logo", "cast"):
             self.assertContains(response, f"/static/images/{image}.jpeg")
         self.assertContains(response, "<summary>", count=4)

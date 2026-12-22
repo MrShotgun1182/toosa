@@ -1,39 +1,34 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}توسا | استودیوی برندینگ با هوش مصنوعی{% endblock %}
+{% block title %}توصا | استودیوی انیمیشن{% endblock %}
 {% block content %}
-<a href="#services" class="sr-only focus:not-sr-only">رفتن به محتوا</a>
+<a href="#content" class="sr-only focus:not-sr-only">رفتن به محتوا</a>
 <header id="top">
   <div class="wrap flex items-center justify-between">
-    <a class="brand" href="#top" aria-label="توسا">
-      <svg viewBox="0 0 42 42" aria-hidden="true">
-        <defs><linearGradient id="logo" x2="1" y2="1"><stop stop-color="#66eeff"/><stop offset=".55" stop-color="#886aff"/><stop offset="1" stop-color="#fa88db"/></linearGradient></defs>
-        <path d="M9 10Q9 3 16 7L35 18Q40 21 35 25L16 36Q9 40 9 32Z" fill="none" stroke="url(#logo)" stroke-width="7" stroke-linejoin="round"/>
-        <circle cx="9" cy="21" r="4" fill="white"/>
-      </svg>Toosa
+    <a class="brand" href="#top" aria-label="توصا">
+      <img src="{% static 'images/logo.jpeg' %}" width="1600" height="800" alt="توصا">
     </a>
     <button class="menu" aria-label="فهرست" aria-expanded="false" aria-controls="links">☰</button>
     <nav id="links">
-      <a href="#services">خدمات توسا</a><a href="#process">مراحل کار</a>
+      <a href="#services">خدمات توصا</a><a href="#process">مراحل کار</a>
       <a href="#business">راهکارها</a><a href="#faq">سوالات متداول</a>
     </nav>
     <button class="action" data-start>شروع پروژه <span>←</span></button>
   </div>
 </header>
-<main>
-<section id="services">
-  <div class="scene wrap">
-    <img src="{% static 'images/hero.jpeg' %}" width="1344" height="756" alt="کاراکتر سه‌بعدی توسا میان حلقه‌های فیلم و محصولات برند" fetchpriority="high">
-    <div class="copy">
-      <div class="label">✦ &nbsp; استودیوی خلاق توسا</div>
-      <h1>به برندت جان بده<br><em>با هوش مصنوعی</em></h1>
-      <p>از طراحی کاراکتر تا ساخت ویدیو و محتوای شبکه‌های اجتماعی، توسا داستان برندت رو با یک هویت یکپارچه روایت می‌کنه.</p>
-      <div class="flex flex-wrap gap-3">
-        <button class="action" data-start>شروع پروژه <span>←</span></button>
-        <a class="secondary" href="#process">توسا چطور کار می‌کنه؟ <span>↓</span></a>
-      </div>
+<main id="content">
+<section class="hero">
+  <img src="{% static 'images/studio.jpeg' %}" width="1600" height="639" fetchpriority="high" alt="استودیوی انیمیشن توصا">
+  <div class="wrap">
+    <h1>توصا، <em>داستان‌هایی فراتر از مرزها</em></h1>
+    <p>از طراحی شخصیت تا ساخت انیمیشن با هوش مصنوعی، داستان برندت رو به تصویر می‌کشیم.</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <button class="action" data-start>شروع پروژه <span>←</span></button>
+      <a class="secondary" href="#process">مراحل ساخت <span>↓</span></a>
     </div>
   </div>
+</section>
+<section id="services" aria-label="خدمات توصا">
   <div class="features wrap grid sm:grid-cols-2 lg:grid-cols-4">
     <article>
       <svg viewBox="0 0 32 32"><path d="M5 15Q5 6 16 6T27 15V20Q27 28 16 28T5 20ZM16 6V2M2 16V21M30 16V21M11 15V17M21 15V17M13 22Q16 24 19 22"/></svg>
@@ -53,12 +48,12 @@
     </article>
   </div>
 </section>
-<section class="scene wrap reverse" id="process">
-  <img loading="lazy" src="{% static 'images/process.jpeg' %}" width="1344" height="756" alt="چهار مرحله از بارگذاری فایل تا تحویل ویدیو">
+<section class="scene wrap" id="process">
+  <img loading="lazy" src="{% static 'images/cast.jpeg' %}" width="853" height="1280" alt="شخصیت‌های انیمیشن توصا">
   <div class="copy">
     <h2>از ایده تا انتشار <em>در چهار قدم</em></h2>
     <ol>
-      <li>لینک سایت، لوگو یا بریف برندت رو به توسا بده.</li>
+      <li>لینک سایت، لوگو یا بریف برندت رو به توصا بده.</li>
       <li>سبک تصویر و لحن کمپین رو انتخاب کن.</li>
       <li>پیش‌نمایش رو ببین و صحنه‌ها رو اصلاح کن.</li>
       <li>فایل‌های آمادهٔ انتشار رو در ابعاد مختلف تحویل بگیر.</li>
@@ -66,16 +61,14 @@
   </div>
 </section>
 <section class="scene wrap" id="business">
-  <img loading="lazy" src="{% static 'images/business.jpeg' %}" width="1344" height="756" alt="دو صاحب کسب‌وکار کنار فروشگاه و نمودار رشد">
   <div class="copy">
-    <h2>توسا برای <em>کسب‌وکار تو</em></h2>
+    <h2>توصا برای <em>کسب‌وکار تو</em></h2>
     <h3>کسب‌وکارهای نوپا</h3><p>با یک ویدیوی کوتاه و کم‌هزینه، محصولت رو سریع به اولین مشتری‌ها معرفی کن.</p>
     <h3>برندهای در حال رشد</h3><p>برای هر کمپین فصلی، از یک ایده چندین ریلز و استوری هماهنگ بساز.</p>
     <h3>آژانس‌های تبلیغاتی</h3><p>محتوای چند مشتری رو به‌صورت انبوه تولید کن و با نام آژانس خودت تحویل بده (White-label).</p>
   </div>
 </section>
-<section class="scene wrap reverse" id="faq">
-  <img loading="lazy" src="{% static 'images/faq.jpeg' %}" width="1344" height="756" alt="شخصیت توسا کنار علامت سؤال و حلقهٔ فیلم">
+<section class="scene wrap" id="faq">
   <div class="copy">
     <h2>سوالات <em>متداول</em></h2>
     <details><summary>تحویل پروژه چقدر زمان می‌بره؟</summary><p>زمان تحویل به تعداد صحنه‌ها، مدت ویدیو و حجم اصلاحات بستگی داره. برای زمان‌بندی دقیق، این موارد رو در بریف بنویس.</p></details>
@@ -85,7 +78,10 @@
   </div>
 </section>
 </main>
-<footer class="wrap flex justify-between"><strong>توسا</strong><a href="#top">بازگشت به بالا ↑</a></footer>
+<footer class="wrap flex justify-between"><strong>توصا</strong>
+  <a href="https://youtube.com/@toosaanimation">یوتیوب</a>
+  <a href="https://instagram.com/toosaanimation">اینستاگرام</a>
+  <a href="https://t.me/toosaanimation">تلگرام</a><a href="#top">بازگشت به بالا ↑</a></footer>
 <dialog aria-labelledby="brief-heading">
   <form>
     <button type="button" class="close" aria-label="بستن">×</button>
