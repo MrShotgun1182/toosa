@@ -1,0 +1,36 @@
+services:
+  assets:
+    build:
+      context: .
+      target: assets
+    init: true
+    stdin_open: true
+    volumes:
+      - ./frontend/src:/app/frontend/src:ro
+      - ./templates:/app/templates:ro
+      - ./apps:/app/apps:ro
+      - ./static:/app/static
+    healthcheck:
+      test: ["CMD-SHELL", "test -s ../static/css/output.css && test -s ../static/three/three.module.min.js && test -s ../static/three/three.core.min.js"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build:
+      context: .
+      target: web
+    depends_on:
+      assets:
+        condition: service_healthy
+    volumes:
+      - .:/app
+    ports:
+      - "127.0.0.1:${TOOSA_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/', timeout=3)"]
+      interval: 10s
+      start_interval: 2s
+      start_period: 15s
+      timeout: 5s
+      retries: 5

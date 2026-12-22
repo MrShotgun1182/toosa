@@ -1,0 +1,14 @@
+*
+!apps/
+!core/
+!frontend/
+!manage.py
+!requirements.txt
+!static/
+!templates/
+**/__pycache__
+**/*.pyc
+**/.env*
+**/node_modules
+static/css/output.css
+static/three

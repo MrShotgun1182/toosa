@@ -1,5 +1,35 @@
 # Toosa
 
+## Local development with Docker
+
+Install Docker Desktop or Docker Engine 25+ with Compose v2.20.2+ and BuildKit.
+From the repository root run:
+
+```sh
+docker compose up --build --wait
+docker compose logs -f
+```
+
+Open http://127.0.0.1:8000/ (set `TOOSA_PORT` in `.env` to change the host port).
+The web service applies migrations before starting Django. It uses the project's
+existing `db.sqlite3` on the host. Back it up before migrating valuable data.
+The assets service copies Three.js and watches templates and CSS with Tailwind.
+Edit files locally. Django reloads Python changes. Rebuild after dependency or
+vendor script changes. No local Python or Node installation is required.
+
+```sh
+docker compose exec web python manage.py createsuperuser
+docker compose exec web python manage.py check
+docker compose exec web python manage.py test
+docker compose run --rm assets npm run build
+docker compose down
+```
+
+Stopping the stack preserves SQLite and generated static files. This setup uses
+Django's development server and debug mode. Keep it local.
+
+## Without Docker
+
 Local development uses Python 3.12, Node.js 24 with npm, and SQLite.
 
 ```sh
