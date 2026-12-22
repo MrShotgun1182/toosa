@@ -18,6 +18,7 @@
 </header>
 <main id="content">
 <section class="hero">
+  <div class="prop" aria-hidden="true"></div>
   <img src="{% static 'images/studio.jpeg' %}" width="1600" height="639" fetchpriority="high" alt="استودیوی انیمیشن توصا">
   <div class="wrap">
     <h1>توصا، <em>داستان‌هایی فراتر از مرزها</em></h1>
@@ -29,6 +30,8 @@
   </div>
 </section>
 <section id="services" aria-label="خدمات توصا">
+  <div class="prop" aria-hidden="true"></div>
+  <h2 class="chapter">خدمات <em>توصا</em></h2>
   <div class="features wrap grid sm:grid-cols-2 lg:grid-cols-4">
     <article>
       <svg viewBox="0 0 32 32"><path d="M5 15Q5 6 16 6T27 15V20Q27 28 16 28T5 20ZM16 6V2M2 16V21M30 16V21M11 15V17M21 15V17M13 22Q16 24 19 22"/></svg>
@@ -61,6 +64,7 @@
   </div>
 </section>
 <section class="scene wrap" id="business">
+  <div class="prop" aria-hidden="true"></div>
   <div class="copy">
     <h2>توصا برای <em>کسب‌وکار تو</em></h2>
     <h3>کسب‌وکارهای نوپا</h3><p>با یک ویدیوی کوتاه و کم‌هزینه، محصولت رو سریع به اولین مشتری‌ها معرفی کن.</p>
@@ -97,6 +101,7 @@
 </section>
 </main>
 <footer class="wrap">
+  <img class="final-logo" src="{% static 'images/logo.jpeg' %}" width="1600" height="800" alt="توصا">
   <strong>توصا رو دنبال کن</strong>
   <div class="socials">
     <a href="https://youtube.com/@toosaanimation">یوتیوب</a>
@@ -122,5 +127,6 @@
     <button class="action">دانلود بریف</button>
   </form>
 </dialog>
+<script type="module" src="{% static 'cinema.js' %}"></script>
 <script src="{% static 'home.js' %}" defer></script>
 {% endblock %}

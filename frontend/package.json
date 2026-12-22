@@ -2,11 +2,14 @@
   "name": "toosa-frontend",
   "private": true,
   "scripts": {
-    "build": "tailwindcss -i ./src/input.css -o ../static/css/output.css --minify",
-    "watch": "tailwindcss -i ./src/input.css -o ../static/css/output.css --watch"
+    "build": "node vendor.mjs && tailwindcss -i ./src/input.css -o ../static/css/output.css --minify",
+    "watch": "node vendor.mjs && tailwindcss -i ./src/input.css -o ../static/css/output.css --watch"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",
     "tailwindcss": "4.3.5"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
   }
 }
