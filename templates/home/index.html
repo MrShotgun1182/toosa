@@ -13,7 +13,7 @@
       <a href="#services">خدمات توصا</a><a href="#process">مراحل کار</a>
       <a href="#business">راهکارها</a><a href="#faq">سوالات متداول</a>
     </nav>
-    <button class="action" data-start>شروع پروژه <span>←</span></button>
+    <a class="action" href="#order">سفارش انیمیشن <span>←</span></a>
   </div>
 </header>
 <main id="content">
@@ -23,7 +23,7 @@
     <h1>توصا، <em>داستان‌هایی فراتر از مرزها</em></h1>
     <p>از طراحی شخصیت تا ساخت انیمیشن با هوش مصنوعی، داستان برندت رو به تصویر می‌کشیم.</p>
     <div class="flex flex-wrap justify-center gap-4">
-      <button class="action" data-start>شروع پروژه <span>←</span></button>
+      <a class="action" href="#order">سفارش انیمیشن <span>←</span></a>
       <a class="secondary" href="#process">مراحل ساخت <span>↓</span></a>
     </div>
   </div>
@@ -77,11 +77,40 @@
     <details><summary>ظاهر کاراکتر برندم قابل تغییره؟</summary><p>بله، می‌تونی رنگ، لباس و حالت‌های چهره رو تغییر بدی. بازطراحی کامل شخصیت ممکنه زمان بیشتری ببره.</p></details>
   </div>
 </section>
+<section id="order" class="scene wrap">
+  <div>
+    <h2>سفارش <em>انیمیشن اختصاصی</em></h2>
+    <p>ایده‌ات رو در چند جمله بنویس. تیم توصا برای بررسی جزئیات، هزینه و زمان ساخت باهات تماس می‌گیره.</p>
+    <button class="brief-link" data-start>نوشتن و دانلود بریف برای خودم ↓</button>
+  </div>
+  <form method="post" action="{% url 'home' %}#order">
+    {% csrf_token %}
+    {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+    {{ order_form.non_field_errors }}
+    {% for field in order_form %}
+      {{ field.label_tag }}
+      {{ field }}
+      {{ field.errors }}
+    {% endfor %}
+    <button class="action">ثبت درخواست</button>
+  </form>
+</section>
 </main>
-<footer class="wrap flex justify-between"><strong>توصا</strong>
-  <a href="https://youtube.com/@toosaanimation">یوتیوب</a>
-  <a href="https://instagram.com/toosaanimation">اینستاگرام</a>
-  <a href="https://t.me/toosaanimation">تلگرام</a><a href="#top">بازگشت به بالا ↑</a></footer>
+<footer class="wrap">
+  <strong>توصا رو دنبال کن</strong>
+  <div class="socials">
+    <a href="https://youtube.com/@toosaanimation">یوتیوب</a>
+    <a href="https://instagram.com/toosaanimation">اینستاگرام</a>
+    <a href="https://t.me/toosaanimation">تلگرام</a>
+    <a href="https://x.com/toosaanimation">ایکس</a>
+    <a href="https://eitaa.com/toosaanimation">ایتا</a>
+    <a href="https://rubika.ir/toosaanimation">روبیکا</a>
+    <a href="https://ble.ir/toosaanimation">بله</a>
+    <a href="https://splus.ir/Toosaanimation">سروش پلاس</a>
+    <a href="https://toosamedia.com" dir="ltr">Toosamedia.com</a>
+  </div>
+  <a href="#top">بازگشت به بالا ↑</a>
+</footer>
 <dialog aria-labelledby="brief-heading">
   <form>
     <button type="button" class="close" aria-label="بستن">×</button>

@@ -17,3 +17,9 @@ Open http://127.0.0.1:8000/ and run `npm --prefix frontend run watch` in a secon
 Verify with `python manage.py check`, `python manage.py test`, and `npm --prefix frontend run build`.
 
 Defaults are for local development. For deployment set DJANGO_DEBUG=0, provide a unique DJANGO_SECRET_KEY and set DJANGO_ALLOWED_HOSTS to a comma-separated list of hostnames.
+
+## Animation orders
+
+After migrations, run `python manage.py createsuperuser` for the first administrator.
+Customers submit requests at `/#order`. Open `/admin/home/animationorder/` to search and review them.
+Staff need the view permission for AnimationOrder and the change permission to mark requests reviewed.

@@ -1,5 +1,8 @@
-from django.test import SimpleTestCase
+from django.contrib.auth import get_user_model
+from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
+
+from .models import AnimationOrder
 
 
 class HomeTests(SimpleTestCase):
@@ -18,3 +21,32 @@ class HomeTests(SimpleTestCase):
         for image in ("studio", "logo", "cast"):
             self.assertContains(response, f"/static/images/{image}.jpeg")
         self.assertContains(response, "<summary>", count=4)
+
+
+class OrderTests(TestCase):
+    data = {"name": "آزمایشی", "phone": "۰۹۱۲ ۱۲۳ ۴۵۶۷", "description": "معرفی محصول"}
+
+    def test_submission(self):
+        response = self.client.post("/", {**self.data, "reviewed": "on"}, follow=True)
+        self.assertContains(response, "سفارشت ثبت شد")
+        order = AnimationOrder.objects.get()
+        self.assertEqual(order.phone, "09121234567")
+        self.assertFalse(order.reviewed)
+
+    def test_invalid_phone(self):
+        response = self.client.post("/", {**self.data, "phone": "abc"})
+        self.assertContains(response, "۸ تا ۱۵ رقم")
+        self.assertFalse(AnimationOrder.objects.exists())
+
+    def test_inbox_permissions(self):
+        order = AnimationOrder.objects.create(**self.data)
+        inbox = reverse("admin:home_animationorder_changelist")
+        self.assertEqual(self.client.get(inbox).status_code, 302)
+        staff = get_user_model().objects.create_user("staff", is_staff=True)
+        self.client.force_login(staff)
+        self.assertEqual(self.client.get(inbox).status_code, 403)
+        staff.is_superuser = True
+        staff.save()
+        self.assertContains(self.client.get(inbox), order.name)
+        detail = reverse("admin:home_animationorder_change", args=[order.pk])
+        self.assertContains(self.client.get(detail), order.description)
