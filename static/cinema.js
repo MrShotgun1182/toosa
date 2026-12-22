@@ -54,9 +54,14 @@ addEventListener('resize', update);
 const target = document.getElementById(location.hash.slice(1));
 if (target) target.scrollIntoView();
 update();
-if (!reduced.matches && document.createElement('canvas').getContext('webgl2')) {
+// Paint the lightweight artwork before loading the renderer.
+function loadStage() {
+  if (reduced.matches || navigator.connection?.saveData) return;
+  const canvas = document.createElement('canvas');
+  if (!canvas.getContext('webgl2', {alpha:true, antialias:true})) return;
   import('./props.js').then(module => {
-    draw = module.createStage();
+    draw = module.createStage(canvas);
     update();
   }).catch(error => console.warn('3D unavailable', error));
 }
+requestAnimationFrame(() => requestAnimationFrame(loadStage));

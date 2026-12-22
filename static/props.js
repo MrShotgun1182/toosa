@@ -1,7 +1,7 @@
 import * as T from './three/three.module.min.js';
 
-export function createStage() {
-  const renderer = new T.WebGLRenderer({alpha:true, antialias:true});
+export function createStage(canvas) {
+  const renderer = new T.WebGLRenderer({canvas, alpha:true, antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(36, 1, .1, 30);
@@ -61,7 +61,6 @@ export function createStage() {
   return (mount,progress) => {
     if (!mount) return;
     if (renderer.domElement.parentNode !== mount) mount.append(renderer.domElement);
-    mount.classList.add('ready');
     const size = mount.clientWidth;
     if (renderer.domElement.clientWidth !== size || renderer.domElement.width !== Math.floor(size*renderer.getPixelRatio())) renderer.setSize(size,size);
     slate.visible = !!mount.closest('#services');
