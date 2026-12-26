@@ -26,11 +26,11 @@ class HomeTests(SimpleTestCase):
         for section in ("services", "process", "gallery", "lab", "faq"):
             self.assertContains(response, f'id="{section}"')
             self.assertContains(response, f'href="#{section}"')
-        for image in ("studio", "logo", "city", "forest", "planet"):
+        for image in ("studio", "logo", "cast", "wordmark"):
             self.assertContains(response, f"/static/images/{image}.")
         self.assertNotContains(response, "cinema.js")
         self.assertContains(response, "/static/landing.js")
-        self.assertContains(response, "<summary>", count=4)
+        self.assertContains(response, 'class="faqToggle"', count=4)
 
 
 class OrderTests(TestCase):

@@ -5,198 +5,543 @@
 <link rel="stylesheet" href="{% static 'css/landing.css' %}">
 {% endblock %}
 {% block content %}
-<header id="top">
-<img src="{% static 'images/logo.jpeg' %}" alt="توصا">
-<nav>
-<a href="#gallery">گالری</a>
-<a href="#lab">طراحی رنگ</a>
-<a href="#services">خدمات توصا</a>
-<a href="#process">مراحل ساخت</a>
-<a href="#faq">سؤالات متداول</a>
-</nav>
-<a href="#brief" class="btn">شروع پروژه ↓</a>
+<div class="progress">
+</div>
+<header class="container" id="top">
+ <a href="#top">
+  <img alt="استودیوی توصا" src="{% static 'images/logo.jpeg' %}"/>
+ </a>
+ <nav>
+  <a href="#services">
+   خدمات
+  </a>
+  <a href="#gallery">
+   گالری
+  </a>
+  <a href="#lab">
+   طراحی رنگ
+  </a>
+  <a href="#process">
+   مراحل تولید
+  </a>
+  <a href="#faq">
+   سؤال‌ها
+  </a>
+ </nav>
+ <a class="btn" href="#brief">
+  شروع پروژه ↙
+ </a>
 </header>
-<div class="art">
-<img src="{% static 'images/studio.jpeg' %}" alt="استودیوی انیمیشن توصا">
-</div>
 <main>
-<h1>ساخت انیمیشن تبلیغاتی <em>برای برند شما</em>
-</h1>
-<p>در توصا، با انیمیشن نشان می‌دهیم محصول شما چطور کار می‌کند و چه مشکلی از مشتری حل می‌کند.</p>
-<a class="btn" href="{% url 'order' %}">درخواست برآورد هزینه</a>
-<a href="#gallery">مشاهده سبک‌ها ↓</a>
+ <section class="run">
+  <div class="stage">
+   <div>
+    <p style="margin:auto">
+     استودیوی انیمیشن توصا
+    </p>
+    <h1>
+     ایده‌ات را
+     <em>
+      حرکت بده.
+     </em>
+    </h1>
+   </div>
+   <figure class="print heroFrame">
+    <img alt="نمای سینمایی استودیوی توصا" src="{% static 'images/studio.jpeg' %}"/>
+    <figcaption class="cap">
+     از ایده تا اولین قاب
+     <small dir="ltr">
+      TOOSA ANIMATION
+     </small>
+    </figcaption>
+   </figure>
+   <a class="btn" href="#services">
+    کشف استودیو ↓
+   </a>
+  </div>
+ </section>
+ <section class="block serviceStudio" id="services">
+  <div class="container">
+   <h2>
+    برای برند شما
+    <em>
+     چه می‌سازیم؟
+    </em>
+   </h2>
+   <div class="serviceGrid">
+    <div class="choices">
+     <button aria-controls="service-0" aria-pressed="true" class="choice">
+      <span>
+       01
+      </span>
+      انیمیشن معرفی محصول
+      <i aria-hidden="true">
+       ↙
+      </i>
+     </button>
+     <button aria-controls="service-1" aria-pressed="false" class="choice">
+      <span>
+       02
+      </span>
+      معرفی خدمات و نرم‌افزار
+      <i aria-hidden="true">
+       ↙
+      </i>
+     </button>
+     <button aria-controls="service-2" aria-pressed="false" class="choice">
+      <span>
+       03
+      </span>
+      تبلیغات شبکه‌های اجتماعی
+      <i aria-hidden="true">
+       ↙
+      </i>
+     </button>
+     <button aria-controls="service-3" aria-pressed="false" class="choice">
+      <span>
+       04
+      </span>
+      طراحی شخصیت برند
+      <i aria-hidden="true">
+       ↙
+      </i>
+     </button>
+    </div>
+    <div class="serviceDisplay">
+     <article class="servicePanel" id="service-0">
+      <div class="scene" style="--glow:#945bb0">
+       <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 64 64">
+        <path d="m12 19 20-11 20 11v25L32 56 12 44zm0 0 20 12 20-12M32 31v25">
+        </path>
+       </svg>
+      </div>
+      <div class="serviceText">
+       <h3>
+        انیمیشن معرفی محصول
+       </h3>
+       <p>
+        کاربرد محصول را در یک موقعیت واقعی نمایش می‌دهیم تا مشتری پیش از خرید، مزیت آن را ببیند.
+       </p>
+      </div>
+     </article>
+     <article class="servicePanel" hidden="" id="service-1">
+      <div class="scene" style="--glow:#507c94">
+       <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 64 64">
+        <rect height="38" rx="5" width="50" x="7" y="12">
+        </rect>
+        <path d="M7 23h50M17 33h12m-12 8h20">
+        </path>
+       </svg>
+      </div>
+      <div class="serviceText">
+       <h3>
+        معرفی خدمات و نرم‌افزار
+       </h3>
+       <p>
+        مراحل استفاده از خدمات شما را از اولین کلیک تا رسیدن به نتیجه، در یک ویدیوی کوتاه نشان می‌دهیم.
+       </p>
+      </div>
+     </article>
+     <article class="servicePanel" hidden="" id="service-2">
+      <div class="scene" style="--glow:#ad655e">
+       <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 64 64">
+        <rect height="54" rx="6" width="30" x="17" y="5">
+        </rect>
+        <path d="m27 23 14 9-14 9z">
+        </path>
+       </svg>
+      </div>
+      <div class="serviceText">
+       <h3>
+        تبلیغات شبکه‌های اجتماعی
+       </h3>
+       <p>
+        برای ریلز و استوری، پیام اصلی کمپین را در ثانیه‌های اول نمایش می‌دهیم و مخاطب را به اقدام بعدی دعوت می‌کنیم.
+       </p>
+      </div>
+     </article>
+     <article class="servicePanel" hidden="" id="service-3">
+      <div class="scene" style="--glow:#8d8162">
+       <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 64 64">
+        <circle cx="32" cy="31" r="22">
+        </circle>
+        <path d="M22 26h3m14 0h3M22 37q10 12 21-1">
+        </path>
+       </svg>
+      </div>
+      <div class="serviceText">
+       <h3>
+        طراحی شخصیت برند
+       </h3>
+       <p>
+        شخصیتی اختصاصی با رنگ‌ها و لحن برندتان طراحی می‌کنیم تا مخاطب در تبلیغات بعدی هم شما را به‌سرعت بشناسد.
+       </p>
+      </div>
+     </article>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="block gallery" id="gallery">
+  <div class="container">
+   <h2>
+    گالری
+    <em>
+     استودیو
+    </em>
+   </h2>
+   <div class="wall">
+    <figure class="print">
+     <img alt="نمای استودیو" src="{% static 'images/studio.jpeg' %}"/>
+     <figcaption>
+      نمای استودیو
+     </figcaption>
+    </figure>
+    <figure class="print">
+     <img alt="شخصیت‌های توصا" src="{% static 'images/cast.jpeg' %}"/>
+     <figcaption>
+      شخصیت‌های توصا
+     </figcaption>
+    </figure>
+    <figure class="print">
+     <img alt="نشان استودیو" src="{% static 'images/logo.jpeg' %}"/>
+     <figcaption>
+      نشان استودیو
+     </figcaption>
+    </figure>
+   </div>
+  </div>
+ </section>
+ <section class="block lab" id="lab">
+  <div class="container split">
+   <div class="sectionCopy">
+    <h2>
+     نور، سایه،
+     <em>
+      رنگ.
+     </em>
+    </h2>
+    <p>
+     با اسکرول ببینید رنگ‌های گرم چطور نگاه را به مرکز قاب می‌برند. مرز دو تصویر را خودتان هم می‌توانید جابه‌جا کنید.
+    </p>
+   </div>
+   <div>
+    <div class="compare">
+     <img alt="نمای سیاه‌وسفید استودیو" src="{% static 'images/studio.jpeg' %}"/>
+     <img alt="همان قاب با نور و رنگ نهایی" src="{% static 'images/studio.jpeg' %}"/>
+    </div>
+    <input aria-label="سهم تصویر رنگی" class="slider" max="100" min="0" type="range" value="50"/>
+   </div>
+  </div>
+ </section>
+ <section class="block editRoom" id="process">
+  <div class="container">
+   <h2>
+    از ایده تا انتشار
+    <em>
+     در چهار قدم
+    </em>
+   </h2>
+   <ol class="editStrip">
+    <li style="--paper:#ede1cf">
+     <span class="count">
+      01
+     </span>
+     <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 64 64">
+      <path d="M13 53l4-15L44 11l10 10-27 27zM39 16l10 10M17 38l10 10">
+      </path>
+     </svg>
+     <h3>
+      معرفی محصول
+     </h3>
+     <p>
+      محصول، مخاطب و محل انتشار ویدیو را معرفی می‌کنید.
+     </p>
+    </li>
+    <li style="--paper:#dccbe3">
+     <span class="count">
+      02
+     </span>
+     <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 64 64">
+      <rect height="40" rx="3" width="52" x="6" y="12">
+      </rect>
+      <path d="M24 12v40m1-24h32M12 19h5m-5 8h5">
+      </path>
+     </svg>
+     <h3>
+      سناریو و قاب نمونه
+     </h3>
+     <p>
+      سناریو و یک قاب نمونه را برای تأیید شما آماده می‌کنیم.
+     </p>
+    </li>
+    <li style="--paper:#cbdad6">
+     <span class="count">
+      03
+     </span>
+     <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 64 64">
+      <path d="M8 32h5l5-13 6 29 7-39 7 46 7-30 6 7h6">
+      </path>
+     </svg>
+     <h3>
+      حرکت و صدا
+     </h3>
+     <p>
+      پیش‌نمایش انیمیشن را می‌بینید و نظرتان را دربارهٔ حرکت، متن و صدا اعلام می‌کنید.
+     </p>
+    </li>
+    <li style="--paper:#e9cbb9">
+     <span class="count">
+      04
+     </span>
+     <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 64 64">
+      <path d="M10 40v12h44V40M32 42V10m-13 14 13-14 13 14">
+      </path>
+     </svg>
+     <h3>
+      تحویل نهایی
+     </h3>
+     <p>
+      پس از اعمال اصلاحات، فایل‌های نهایی را در ابعاد توافق‌شده تحویل می‌گیرید.
+     </p>
+    </li>
+   </ol>
+  </div>
+ </section>
+ <section class="block voice" id="voice">
+  <div class="container split">
+   <div class="sectionCopy">
+    <h2>
+     صدای
+     <em>
+      روایت شما
+     </em>
+    </h2>
+    <p>
+     لحن گوینده و ریتم بیان را با مخاطب شما هماهنگ می‌کنیم. جلوه‌های صوتی روی لحظه‌های مهم، مثل نمایش یک قابلیت یا ظاهر شدن نام برند، تأکید می‌کنند.
+    </p>
+   </div>
+   <div aria-hidden="true" class="wave">
+    <i style="height:30.0%">
+    </i>
+    <i style="height:48.6%">
+    </i>
+    <i style="height:65.6%">
+    </i>
+    <i style="height:79.7%">
+    </i>
+    <i style="height:89.6%">
+    </i>
+    <i style="height:94.5%">
+    </i>
+    <i style="height:94.1%">
+    </i>
+    <i style="height:88.3%">
+    </i>
+    <i style="height:77.6%">
+    </i>
+    <i style="height:62.9%">
+    </i>
+    <i style="height:45.6%">
+    </i>
+    <i style="height:33.1%">
+    </i>
+    <i style="height:51.6%">
+    </i>
+    <i style="height:68.2%">
+    </i>
+    <i style="height:81.7%">
+    </i>
+    <i style="height:90.8%">
+    </i>
+    <i style="height:94.8%">
+    </i>
+    <i style="height:93.5%">
+    </i>
+    <i style="height:86.8%">
+    </i>
+    <i style="height:75.4%">
+    </i>
+    <i style="height:60.2%">
+    </i>
+    <i style="height:42.5%">
+    </i>
+    <i style="height:36.3%">
+    </i>
+    <i style="height:54.5%">
+    </i>
+    <i style="height:70.7%">
+    </i>
+    <i style="height:83.5%">
+    </i>
+    <i style="height:91.8%">
+    </i>
+    <i style="height:95.0%">
+    </i>
+    <i style="height:92.7%">
+    </i>
+    <i style="height:85.2%">
+    </i>
+    <i style="height:73.1%">
+    </i>
+    <i style="height:57.4%">
+    </i>
+    <i style="height:39.4%">
+    </i>
+    <i style="height:39.4%">
+    </i>
+    <i style="height:57.4%">
+    </i>
+    <i style="height:73.1%">
+    </i>
+    <i style="height:85.2%">
+    </i>
+    <i style="height:92.7%">
+    </i>
+    <i style="height:95.0%">
+    </i>
+    <i style="height:91.8%">
+    </i>
+    <i style="height:83.5%">
+    </i>
+    <i style="height:70.7%">
+    </i>
+    <i style="height:54.5%">
+    </i>
+    <i style="height:36.3%">
+    </i>
+    <i style="height:42.5%">
+    </i>
+    <i style="height:60.2%">
+    </i>
+    <i style="height:75.4%">
+    </i>
+    <i style="height:86.8%">
+    </i>
+   </div>
+  </div>
+ </section>
+ <section class="block faq" id="faq">
+  <div class="container split">
+   <h2>
+    پیش از
+    <br/>
+    <em>
+     شروع پروژه
+    </em>
+   </h2>
+   <div>
+    <div class="qa">
+     <button aria-controls="answer-0" aria-expanded="false" class="faqToggle">
+      هزینهٔ ساخت انیمیشن چطور محاسبه می‌شود؟
+      <span aria-hidden="true">
+       +
+      </span>
+     </button>
+     <div class="answer" id="answer-0" inert="">
+      <div>
+       <p>
+        مدت ویدیو، سبک طراحی، تعداد صحنه‌ها و نیاز به گویندگی روی هزینه اثر دارند. برای برآورد اولیه، معرفی کوتاه محصول و محل انتشار ویدیو را آماده کنید.
+       </p>
+      </div>
+     </div>
+    </div>
+    <div class="qa">
+     <button aria-controls="answer-1" aria-expanded="false" class="faqToggle">
+      آیا باید سناریوی آماده داشته باشیم؟
+      <span aria-hidden="true">
+       +
+      </span>
+     </button>
+     <div class="answer" id="answer-1" inert="">
+      <div>
+       <p>
+        خیر. کافی است بگویید مخاطب شما کیست و بعد از دیدن ویدیو چه کاری باید انجام دهد. تیم توصا بر این اساس سناریو را می‌نویسد.
+       </p>
+      </div>
+     </div>
+    </div>
+    <div class="qa">
+     <button aria-controls="answer-2" aria-expanded="false" class="faqToggle">
+      آیا می‌توانیم برای سایت و اینستاگرام خروجی جداگانه بگیریم؟
+      <span aria-hidden="true">
+       +
+      </span>
+     </button>
+     <div class="answer" id="answer-2" inert="">
+      <div>
+       <p>
+        بله. اگر از ابتدا محل انتشار را مشخص کنید، ترکیب‌بندی تصویر و اندازهٔ نوشته‌ها را برای نسخه‌های افقی و عمودی تنظیم می‌کنیم.
+       </p>
+      </div>
+     </div>
+    </div>
+    <div class="qa">
+     <button aria-controls="answer-3" aria-expanded="false" class="faqToggle">
+      پیش از تولید چه چیزی را تأیید می‌کنم؟
+      <span aria-hidden="true">
+       +
+      </span>
+     </button>
+     <div class="answer" id="answer-3" inert="">
+      <div>
+       <p>
+        سناریو و یک قاب نمونه را بررسی می‌کنید تا متن، رنگ و سبک تصویر پیش از اجرای حرکت‌ها مشخص باشند.
+       </p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="block brief" id="brief">
+  <div class="container">
+   <img alt="توصا" class="endlogo" src="{% static 'images/wordmark.png' %}"/>
+   <h2>
+    پروژه‌تان را معرفی کنید
+   </h2>
+   <p>
+    برای برآورد زمان و هزینه، از محصول، مخاطب و محل انتشار ویدیو بگویید.
+   </p>
+   <a class="btn" href="{% url 'order' %}" id="order">
+    درخواست برآورد هزینه ←
+   </a>
+  </div>
+ </section>
 </main>
-<div class="band">
-<svg class="film" viewBox="0 0 1440 205" aria-hidden="true">
-<defs>
-<path id="curve" d="M-70 45 C550 410 900 -190 1510 140"/>
-<linearGradient id="g">
-<stop stop-color="#805320"/>
-<stop offset=".35" stop-color="#ffdc8c"/>
-<stop offset=".7" stop-color="#a36a32"/>
-<stop offset="1" stop-color="#ffe39d"/>
-</linearGradient>
-</defs>
-<g fill="none">
-<use href="#curve" stroke="url(#g)" stroke-width="76"/>
-<use href="#curve" stroke="#101c2e" stroke-width="73"/>
-<g id="holes" stroke="#ffcd81" stroke-width="7" stroke-dasharray="9 10">
-<use href="#curve" y="-29"/>
-<use href="#curve" y="29"/>
-</g>
-<use id="frames" href="#curve" stroke="#29405c" stroke-width="43" stroke-dasharray="69 7"/>
-</g>
-</svg>
-</div>
-<section id="services">
-<article>
-<small>TOOSA / 01</small>
-<h2>خدمات <em>توصا</em>
-</h2>
-<svg class="orb" viewBox="-110 -110 220 220" aria-hidden="true">
-<defs>
-<mask id="cut">
-<circle r="100" fill="white"/>
-<circle cy="-60" r="28" transform="rotate(0)"/>
-<circle cy="-60" r="28" transform="rotate(60)"/>
-<circle cy="-60" r="28" transform="rotate(120)"/>
-<circle cy="-60" r="28" transform="rotate(180)"/>
-<circle cy="-60" r="28" transform="rotate(240)"/>
-<circle cy="-60" r="28" transform="rotate(300)"/>
-</mask>
-</defs>
-<circle r="105" fill="none" stroke="#ebba68"/>
-<circle r="100" fill="url(#g)" mask="url(#cut)"/>
-<circle r="19" fill="#121c30" stroke="#fff1bc" stroke-width="4"/>
-<circle r="6" fill="#ffda91"/>
-</svg>
-</article>
-<div>
-<aside>
-<b>01</b>
-<h3>انیمیشن معرفی محصول</h3>
-<p>کاربرد محصول را در یک موقعیت واقعی نمایش می‌دهیم تا مشتری پیش از خرید، مزیت آن را ببیند.</p>
-</aside>
-<aside>
-<b>02</b>
-<h3>معرفی خدمات و نرم‌افزار</h3>
-<p>مراحل استفاده از خدمات شما را از اولین کلیک تا رسیدن به نتیجه، در یک ویدیوی کوتاه نشان می‌دهیم.</p>
-</aside>
-<aside>
-<b>03</b>
-<h3>تبلیغات شبکه‌های اجتماعی</h3>
-<p>برای ریلز و استوری، پیام اصلی کمپین را در ثانیه‌های اول نمایش می‌دهیم و مخاطب را به اقدام بعدی دعوت می‌کنیم.</p>
-</aside>
-<aside>
-<b>04</b>
-<h3>طراحی شخصیت برند</h3>
-<p>شخصیتی اختصاصی با رنگ‌ها و لحن برندتان طراحی می‌کنیم تا مخاطب در تبلیغات بعدی هم شما را به‌سرعت بشناسد.</p>
-</aside>
-</div>
-</section>
-<section class="wide" id="gallery">
-<small>TOOSA / 02</small>
-<h2>گالری <em>سبک‌های بصری</em>
-</h2>
-<p>سه طرح آزمایشی برای انتخاب فضای بصری انیمیشن شما</p>
-</section>
-<div class="band">
-<div class="rail">
-<div class="track">{% for repeat in "12" %}<figure>
-<img src="{% static 'images/city.svg' %}" alt="" width="420" height="252" style="height:auto">
-<figcaption>شهر چراغ‌ها</figcaption>
-</figure>
-<figure>
-<img src="{% static 'images/forest.svg' %}" alt="" width="420" height="252" style="height:auto">
-<figcaption>سکوت جنگل</figcaption>
-</figure>
-<figure>
-<img src="{% static 'images/planet.svg' %}" alt="" width="420" height="252" style="height:auto">
-<figcaption>آن سوی زحل</figcaption>
-</figure>{% endfor %}</div>
-</div>
-</div>
-<section id="lab">
-<article>
-<small>TOOSA / 03</small>
-<h2>طراحی <em>رنگ</em>
-</h2>
-<p>رنگ‌ها توجه مخاطب را به بخش‌های مهم تصویر هدایت می‌کنند. با حرکت نوار، ببینید چطور نور گرم پنجره‌ها در نمای شهر برجسته می‌شود.</p>
-</article>
-<div>
-<div class="view" style="--cut:45%">
-<img src="{% static 'images/city.svg' %}" alt="" width="420" height="252" style="height:auto">
-<img src="{% static 'images/city.svg' %}" alt="" width="420" height="252" style="height:auto">
-</div>
-<input aria-label="مقایسه رنگی و سیاه و سفید" type="range" value="45">
-</div>
-</section>
-<section id="process">
-<article>
-<small>TOOSA / 04</small>
-<h2>از ایده تا انتشار<br> <em>در چهار قدم</em>
-</h2>
-</article>
-<ol>
-<li>محصول، مخاطب و محل انتشار ویدیو را معرفی می‌کنید.</li>
-<li>سناریو و یک قاب نمونه را برای تأیید شما آماده می‌کنیم.</li>
-<li>پیش‌نمایش انیمیشن را می‌بینید و نظرتان را دربارهٔ حرکت، متن و صدا اعلام می‌کنید.</li>
-<li>پس از اعمال اصلاحات، فایل‌های نهایی را در ابعاد توافق‌شده تحویل می‌گیرید.</li>
-</ol>
-</section>
-<section id="voice">
-<article>
-<small>TOOSA / 05</small>
-<h2>گویندگی و <em>صداگذاری</em>
-</h2>
-<p>لحن گوینده و ریتم بیان را با مخاطب شما هماهنگ می‌کنیم. جلوه‌های صوتی روی لحظه‌های مهم، مثل نمایش یک قابلیت یا ظاهر شدن نام برند، تأکید می‌کنند.</p>
-</article>
-<div class="wave" aria-hidden="true">
-</div>
-</section>
-<section id="faq">
-<article>
-<small>TOOSA / 06</small>
-<h2>سؤال‌های <em>متداول</em>
-</h2>
-</article>
-<div>
-<details>
-<summary>هزینهٔ ساخت انیمیشن چطور محاسبه می‌شود؟</summary>
-<p>مدت ویدیو، سبک طراحی، تعداد صحنه‌ها و نیاز به گویندگی روی هزینه اثر دارند. برای برآورد اولیه، معرفی کوتاه محصول و محل انتشار ویدیو را آماده کنید.</p>
-</details>
-<details>
-<summary>آیا باید سناریوی آماده داشته باشیم؟</summary>
-<p>خیر. کافی است بگویید مخاطب شما کیست و بعد از دیدن ویدیو چه کاری باید انجام دهد. تیم توصا بر این اساس سناریو را می‌نویسد.</p>
-</details>
-<details>
-<summary>آیا می‌توانیم برای سایت و اینستاگرام خروجی جداگانه بگیریم؟</summary>
-<p>بله. اگر از ابتدا محل انتشار را مشخص کنید، ترکیب‌بندی تصویر و اندازهٔ نوشته‌ها را برای نسخه‌های افقی و عمودی تنظیم می‌کنیم.</p>
-</details>
-<details>
-<summary>پیش از تولید چه چیزی را تأیید می‌کنم؟</summary>
-<p>سناریو و یک قاب نمونه را بررسی می‌کنید تا متن، رنگ و سبک تصویر پیش از اجرای حرکت‌ها مشخص باشند.</p>
-</details>
-</div>
-</section>
-<div id="brief" class="end">
-<h2>برای پروژهٔ شما <em>چه بودجه‌ای لازم است؟</em>
-</h2>
-<p>برای برآورد هزینه و زمان ساخت، محصولتان را معرفی کنید و بگویید ویدیو را کجا منتشر می‌کنید.</p>
-<a class="btn" href="{% url 'order' %}">درخواست برآورد هزینه ←</a>
-</div>
 <footer>
-<div class="socials">
-    <a href="https://youtube.com/@toosaanimation">یوتیوب</a>
-    <a href="https://instagram.com/toosaanimation">اینستاگرام</a>
-    <a href="https://t.me/toosaanimation">تلگرام</a>
-    <a href="https://x.com/toosaanimation">ایکس</a>
-    <a href="https://eitaa.com/toosaanimation">ایتا</a>
-    <a href="https://rubika.ir/toosaanimation">روبیکا</a>
-    <a href="https://ble.ir/toosaanimation">بله</a>
-    <a href="https://splus.ir/Toosaanimation">سروش پلاس</a>
-    <a href="https://toosamedia.com" dir="ltr">Toosamedia.com</a>
-  </div>استودیوی انیمیشن توصا<a href="#top">بازگشت به بالا ↑</a>
+ <div class="container">
+  <a href="https://youtube.com/@toosaanimation">
+   یوتیوب
+  </a>
+  <a href="https://instagram.com/toosaanimation">
+   اینستاگرام
+  </a>
+  <a href="https://t.me/toosaanimation">
+   تلگرام
+  </a>
+  <a href="https://x.com/toosaanimation">
+   ایکس
+  </a>
+  <a href="https://eitaa.com/toosaanimation">
+   ایتا
+  </a>
+  <a href="https://rubika.ir/toosaanimation">
+   روبیکا
+  </a>
+  <a href="https://ble.ir/toosaanimation">
+   بله
+  </a>
+  <a href="https://splus.ir/Toosaanimation">
+   سروش پلاس
+  </a>
+  <a dir="ltr" href="https://toosamedia.com">
+   Toosamedia.com
+  </a>
+  <a href="#top">
+   بازگشت به بالا ↑
+  </a>
+ </div>
 </footer>
 <script defer src="{% static 'landing.js' %}"></script>
 {% endblock %}
