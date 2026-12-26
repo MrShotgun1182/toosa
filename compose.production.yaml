@@ -1,0 +1,23 @@
+name: toosa-production
+services:
+  web:
+    build:
+      context: .
+      target: production
+    restart: unless-stopped
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:?Set DJANGO_ALLOWED_HOSTS}
+    volumes:
+      - database:/data
+    ports:
+      - "127.0.0.1:${TOOSA_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/', timeout=3)"]
+      interval: 10s
+      start_interval: 2s
+      start_period: 20s
+      timeout: 5s
+      retries: 5
+volumes:
+  database:

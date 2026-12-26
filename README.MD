@@ -53,3 +53,34 @@ Defaults are for local development. For deployment set DJANGO_DEBUG=0, provide a
 After migrations, run `python manage.py createsuperuser` for the first administrator.
 Customers submit requests at `/order/`. Open `/admin/home/animationorder/` to search and review them.
 Staff need the view permission for AnimationOrder and the change permission to mark requests reviewed.
+
+## Single-host deployment with Docker
+
+Use Docker Engine 25+ and Compose v2.24+ with BuildKit. From the repository root, create a private
+environment file once (requires OpenSSL). Keep the key stable across upgrades.
+Replace localhost with your public hostname when deploying. Separate multiple
+hosts with commas and omit schemes and ports.
+
+```sh
+(umask 077; set -C; printf 'DJANGO_SECRET_KEY=%s\nDJANGO_ALLOWED_HOSTS=localhost\nTOOSA_PORT=8000\n' "$(openssl rand -hex 48)" > .env.production)
+export COMPOSE_FILE=compose.production.yaml COMPOSE_ENV_FILES=.env.production
+docker compose up --build --wait
+docker compose ps
+docker compose exec web python manage.py check
+docker compose exec web python manage.py test
+docker compose logs -f web
+```
+
+Repeat the export in new shells. Use a different TOOSA_PORT if development
+is running. The app listens on the host at http://127.0.0.1:8000 by default.
+For public access, terminate TLS at a reverse proxy on the same host, preserve
+the Host header and configure Django's trusted proxy and secure cookie settings
+for that proxy before accepting public traffic.
+
+The image includes compiled Tailwind CSS, Three.js and Django admin assets.
+WhiteNoise serves collected files. Gunicorn runs as an unprivileged user with
+debug disabled. Rebuild after code changes. Startup applies migrations to
+/data/db.sqlite3 in the toosa-production_database volume. This starts with an
+empty database independent of the development database. Use one replica.
+Back up the volume before upgrades. `docker compose down` preserves it.
+Adding `-v` deletes the database.
