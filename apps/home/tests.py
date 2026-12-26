@@ -10,7 +10,7 @@ class HomeTests(SimpleTestCase):
         response = self.client.get(reverse("home"))
         self.assertTemplateUsed(response, "home/index.html")
         self.assertContains(response, 'dir="rtl"')
-        self.assertContains(response, '/static/css/output.css')
+        self.assertContains(response, '/static/css/landing.css')
         self.assertContains(response, 'توصا')
 
     def test_order_page(self):
@@ -23,11 +23,13 @@ class HomeTests(SimpleTestCase):
 
     def test_landing_sections(self):
         response = self.client.get(reverse("home"))
-        for section in ("services", "process", "business", "faq"):
+        for section in ("services", "process", "gallery", "lab", "faq"):
             self.assertContains(response, f'id="{section}"')
             self.assertContains(response, f'href="#{section}"')
-        for image in ("studio", "logo", "cast"):
-            self.assertContains(response, f"/static/images/{image}.jpeg")
+        for image in ("studio", "logo", "city", "forest", "planet"):
+            self.assertContains(response, f"/static/images/{image}.")
+        self.assertNotContains(response, "cinema.js")
+        self.assertContains(response, "/static/landing.js")
         self.assertContains(response, "<summary>", count=4)
 
 
@@ -58,3 +60,4 @@ class OrderTests(TestCase):
         self.assertContains(self.client.get(inbox), order.name)
         detail = reverse("admin:home_animationorder_change", args=[order.pk])
         self.assertContains(self.client.get(detail), order.description)
+
