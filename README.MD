@@ -56,6 +56,8 @@ Staff need the view permission for AnimationOrder and the change permission to m
 
 ## Single-host deployment with Docker
 
+For the isolated TLS proxy on port 8443, follow the [Docker nginx guide](deploy/nginx/README.md).
+
 Use Docker Engine 25+ and Compose v2.24+ with BuildKit. From the repository root, create a private
 environment file once (requires OpenSSL). Keep the key stable across upgrades.
 Replace localhost with your public hostname when deploying. Separate multiple
