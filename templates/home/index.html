@@ -7,30 +7,38 @@
 {% block content %}
 <div class="progress">
 </div>
-<header class="container" id="top">
- <a href="#top">
-  <img alt="استودیوی توصا" src="{% static 'images/logo.jpeg' %}"/>
- </a>
- <nav>
-  <a href="#services">
-   خدمات
+<header class="container">
+ <div class="masthead">
+  <a href="#top">
+   <img alt="استودیوی توصا" src="{% static 'images/logo.jpeg' %}"/>
   </a>
-  <a href="#gallery">
-   گالری
+  <button class="menuToggle" type="button" aria-label="منوی اصلی" aria-expanded="false" aria-controls="mainNav">
+   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <path d="M3 6h18M3 12h18M9 18h12"/>
+    <path d="M5 5l14 14M19 5L5 19"/>
+   </svg>
+  </button>
+  <nav id="mainNav" aria-label="منوی اصلی">
+   <a href="#services">
+    خدمات
+   </a>
+   <a href="#gallery">
+    گالری
+   </a>
+   <a href="#lab">
+    طراحی رنگ
+   </a>
+   <a href="#process">
+    مراحل تولید
+   </a>
+   <a href="#faq">
+    سؤال‌ها
+   </a>
+  </nav>
+  <a class="btn" href="{% url 'order' %}">
+   شروع پروژه ↙
   </a>
-  <a href="#lab">
-   طراحی رنگ
-  </a>
-  <a href="#process">
-   مراحل تولید
-  </a>
-  <a href="#faq">
-   سؤال‌ها
-  </a>
- </nav>
- <a class="btn" href="#brief">
-  شروع پروژه ↙
- </a>
+ </div>
 </header>
 <main>
  <section class="run">

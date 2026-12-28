@@ -17,7 +17,30 @@ slider.oninput = () => {
   manual = true;
   cut(slider.value);
 };
+const header = one("header");
+const menuToggle = one(".menuToggle");
+function closeMenu() {
+  menuToggle.setAttribute("aria-expanded", "false");
+}
+menuToggle.addEventListener("click", () => {
+  menuToggle.setAttribute("aria-expanded", menuToggle.getAttribute("aria-expanded") !== "true");
+});
+document.addEventListener("click", (event) => {
+  if (!menuToggle.contains(event.target)) closeMenu();
+});
+header.addEventListener("focusout", (event) => {
+  if (!header.contains(event.relatedTarget)) closeMenu();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+    closeMenu();
+    menuToggle.focus();
+  }
+});
+matchMedia("(max-width: 960px)").addEventListener("change", closeMenu);
+
 function render() {
+  header.classList.toggle("compact", scrollY > 40);
   queued = false;
   const h = innerHeight;
   one(".progress").style.transform =

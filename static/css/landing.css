@@ -7,9 +7,11 @@
 }
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 body {
   margin: 0;
+  padding-top: 5px;
   font:
     16px/1.85 v,
     Tahoma,
@@ -58,17 +60,102 @@ em {
   margin: auto;
 }
 header {
-  height: 64px;
+  position: sticky;
+  top: 5px;
+  z-index: 9;
+  height: 74px;
+}
+.masthead {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  height: 100%;
+  margin-inline: auto;
+  width: 100%;
+  padding: 0 14px;
+  border: 1px solid #35233e22;
+  border-radius: 24px;
+  background: #fffaf1f5;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 4px 14px #35233e0a;
+  transition: height .32s ease, width .32s ease, box-shadow .32s ease;
+}
+header.compact .masthead {
+  height: 60px;
+  width: 94%;
+  box-shadow: 0 8px 24px #35233e22;
 }
 header img {
-  width: 80px;
   display: block;
-  border-radius: 4px;
+  width: 88px;
+  border-radius: 12px;
 }
-nav,
+header nav {
+  display: flex;
+  gap: clamp(2px, 1vw, 18px);
+}
+header nav a {
+  padding: 8px 12px;
+  border-radius: 14px;
+}
+header nav a:is(:hover, :focus-visible) {
+  background: #eee2f2;
+}
+.menuToggle {
+  display: none;
+}
+@media (max-width: 960px) {
+  header.container {
+    width: 95%;
+  }
+  header.compact .masthead {
+    width: 98%;
+  }
+  .masthead {
+    padding: 0 8px;
+  }
+  header img {
+    width: 74px;
+  }
+  header .btn {
+    margin-inline-start: auto;
+    font-size: 14px;
+    padding: 9px 14px;
+  }
+  .menuToggle {
+    display: grid;
+    place-items: center;
+    order: 1;
+    width: 44px;
+    height: 44px;
+    margin-inline-start: 6px;
+    background: transparent;
+    border: 0;
+    border-radius: 14px;
+  }
+  .menuToggle[aria-expanded="false"] path:last-child,
+  .menuToggle[aria-expanded="true"] path:first-child,
+  .menuToggle[aria-expanded="false"] + nav {
+    display: none;
+  }
+  header nav {
+    position: absolute;
+    inset: calc(100% + 6px) 0 auto;
+    flex-direction: column;
+    padding: 10px;
+    background: #fffaf1;
+    border-radius: 20px;
+    box-shadow: 0 10px 24px #35233e24;
+    max-height: calc(100dvh - 100px);
+    overflow: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .masthead {
+    transition: none;
+  }
+}
 footer div {
   display: flex;
   gap: 22px;
@@ -87,8 +174,8 @@ footer div {
 }
 .stage {
   position: sticky;
-  top: 0;
-  height: calc(100svh - 64px);
+  top: 70px;
+  height: calc(100svh - 79px);
   min-height: 425px;
   display: grid;
   align-content: space-evenly;
@@ -332,9 +419,6 @@ dialog button {
   margin-top: 16px;
 }
 @media (max-width: 720px) {
-  header nav {
-    display: none;
-  }
   .split,
   .wall,
   .timeline {
