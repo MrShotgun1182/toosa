@@ -10,6 +10,11 @@ def index(request):
     return render(request, "home/index.html")
 
 
+@require_safe
+def about(request):
+    return render(request, "home/about.html")
+
+
 def order(request):
     form = OrderForm(request.POST if request.method == "POST" else None)
     if form.is_valid():

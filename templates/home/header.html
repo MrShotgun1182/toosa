@@ -1,0 +1,38 @@
+{% load static %}
+<script defer src="{% static 'site.js' %}"></script>
+<div class="progress">
+</div>
+<header class="container">
+ <div class="masthead">
+  <a href="{{ home_url }}#top">
+   <img alt="استودیوی توصا" src="{% static 'images/logo.jpeg' %}"/>
+  </a>
+  <button class="menuToggle" type="button" aria-label="منوی اصلی" aria-expanded="false" aria-controls="mainNav">
+   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <path d="M3 6h18M3 12h18M9 18h12"/>
+    <path d="M5 5l14 14M19 5L5 19"/>
+   </svg>
+  </button>
+  <nav id="mainNav" aria-label="منوی اصلی">
+   <a href="{{ home_url }}#services">
+    خدمات
+   </a>
+   <a href="{{ home_url }}#gallery">
+    گالری
+   </a>
+   <a href="{{ home_url }}#lab">
+    طراحی رنگ
+   </a>
+   <a href="{{ home_url }}#process">
+    مراحل تولید
+   </a>
+   <a href="{% url 'about' %}"{% if request.resolver_match.url_name == 'about' %} aria-current="page"{% endif %}>درباره ما</a>
+   <a href="{{ home_url }}#faq">
+    سؤال‌ها
+   </a>
+  </nav>
+  <a class="btn" href="{% url 'order' %}">
+   شروع پروژه ↙
+  </a>
+ </div>
+</header>

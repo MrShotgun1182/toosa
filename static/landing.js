@@ -17,36 +17,9 @@ slider.oninput = () => {
   manual = true;
   cut(slider.value);
 };
-const header = one("header");
-const menuToggle = one(".menuToggle");
-function closeMenu() {
-  menuToggle.setAttribute("aria-expanded", "false");
-}
-menuToggle.addEventListener("click", () => {
-  menuToggle.setAttribute("aria-expanded", menuToggle.getAttribute("aria-expanded") !== "true");
-});
-document.addEventListener("click", (event) => {
-  if (!menuToggle.contains(event.target)) closeMenu();
-});
-header.addEventListener("focusout", (event) => {
-  if (!header.contains(event.relatedTarget)) closeMenu();
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
-    closeMenu();
-    menuToggle.focus();
-  }
-});
-matchMedia("(max-width: 960px)").addEventListener("change", closeMenu);
-
 function render() {
-  header.classList.toggle("compact", scrollY > 40);
   queued = false;
   const h = innerHeight;
-  one(".progress").style.transform =
-    "scaleX(" +
-    clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - h)) +
-    ")";
   run.style.setProperty(
     "--t",
     calm.matches
@@ -92,35 +65,6 @@ addEventListener("resize", queue);
 addEventListener("load", queue);
 calm.addEventListener("change", queue);
 render();
-const photos = all(".print,.compare,.endlogo,header img");
-for (const photo of photos) {
-  photo.classList.add("tiltable");
-  const reset = () => photo.classList.remove("tracking");
-  photo.addEventListener(
-    "pointermove",
-    (event) => {
-      if (event.pointerType !== "mouse" || calm.matches) return;
-      const rect = photo.getBoundingClientRect();
-      const x = clamp((event.clientX - rect.left) / rect.width),
-        y = clamp((event.clientY - rect.top) / rect.height);
-      const horizontal = x * 2 - 1,
-        vertical = 1 - y * 2;
-      const angle = Math.min(9, Math.hypot(horizontal, vertical) * 8);
-      photo.style.setProperty(
-        "--tilt",
-        angle ? [vertical, horizontal, 0, angle + "deg"].join(" ") : "0deg",
-      );
-      photo.style.setProperty("--light-x", x * 100 + "%");
-      photo.style.setProperty("--light-y", y * 100 + "%");
-      photo.classList.add("tracking");
-    },
-    { passive: true },
-  );
-  photo.addEventListener("pointerleave", reset);
-  photo.addEventListener("pointercancel", reset);
-  window.addEventListener("blur", reset);
-  calm.addEventListener("change", reset);
-}
 for (const button of all(".choice")) {
   button.onclick = () => {
     for (const choice of all(".choice")) {

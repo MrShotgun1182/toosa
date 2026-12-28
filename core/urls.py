@@ -16,10 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from apps.home.views import index, order
+from apps.home.views import about, index, order
 
 urlpatterns = [
     path("", index, name="home"),
+    path("about/", about, name="about"),
     path("order/", order, name="order"),
     path('admin/', admin.site.urls),
 ]

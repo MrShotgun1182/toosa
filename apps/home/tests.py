@@ -13,6 +13,18 @@ class HomeTests(SimpleTestCase):
         self.assertContains(response, '/static/css/landing.css')
         self.assertContains(response, 'توصا')
 
+    def test_about(self):
+        url = reverse("about")
+        self.assertContains(self.client.get(reverse("home")), f'href="{url}"')
+        page = self.client.get(url)
+        self.assertTemplateUsed(page, "home/about.html")
+        for number in ("09354252454", "02177458086"):
+            self.assertContains(page, f'href="tel:{number}"')
+        for i in range(1, 5):
+            self.assertContains(page, f"about-us-img{i}.jpeg")
+        self.assertNotContains(page, "/static/landing.js")
+        self.assertEqual(self.client.post(url).status_code, 405)
+
     def test_order_page(self):
         home = self.client.get(reverse("home"))
         self.assertNotContains(home, "<form")
