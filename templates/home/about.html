@@ -4,6 +4,7 @@
 {% block styles %}
 <link rel="stylesheet" href="{% static 'css/landing.css' %}">
 <link rel="stylesheet" href="{% static 'css/about.css' %}">
+<link rel="stylesheet" href="{% static 'css/studio.css' %}">
 {% endblock %}
 {% block content %}
 {% url 'home' as home_url %}
@@ -47,7 +48,8 @@
 
 <h2>توصا مدیا | ریشه در ایران، روایت برای جهان</h2>
 <strong dir="ltr" lang="en">TOOSA MEDIA — Rooted in Iran, Created for the World</strong>
-<address id="contact"><a href="tel:09354252454">تلفن همراه <bdi dir="ltr">09354252454</bdi></a><a href="tel:02177458086">تلفن ثابت <bdi dir="ltr">02177458086</bdi></a></address>
+
 </div>
 </main>
+{% include "home/footer.html" %}
 {% endblock %}

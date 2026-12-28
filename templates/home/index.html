@@ -3,6 +3,7 @@
 {% block title %}توصا | ساخت انیمیشن تبلیغاتی و معرفی محصول{% endblock %}
 {% block styles %}
 <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+<link rel="stylesheet" href="{% static 'css/studio.css' %}">
 {% endblock %}
 {% block content %}
 {% include "home/header.html" %}
@@ -483,39 +484,6 @@
   </div>
  </section>
 </main>
-<footer>
- <div class="container">
-  <a href="https://youtube.com/@toosaanimation">
-   یوتیوب
-  </a>
-  <a href="https://instagram.com/toosaanimation">
-   اینستاگرام
-  </a>
-  <a href="https://t.me/toosaanimation">
-   تلگرام
-  </a>
-  <a href="https://x.com/toosaanimation">
-   ایکس
-  </a>
-  <a href="https://eitaa.com/toosaanimation">
-   ایتا
-  </a>
-  <a href="https://rubika.ir/toosaanimation">
-   روبیکا
-  </a>
-  <a href="https://ble.ir/toosaanimation">
-   بله
-  </a>
-  <a href="https://splus.ir/Toosaanimation">
-   سروش پلاس
-  </a>
-  <a dir="ltr" href="https://toosamedia.com">
-   Toosamedia.com
-  </a>
-  <a href="#top">
-   بازگشت به بالا ↑
-  </a>
- </div>
-</footer>
+{% include "home/footer.html" %}
 <script defer src="{% static 'landing.js' %}"></script>
 {% endblock %}
