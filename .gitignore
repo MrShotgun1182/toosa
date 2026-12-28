@@ -12,3 +12,6 @@ node_modules/
 
 db.sqlite3*
 /static/three/
+
+# Local production report
+/deploy-status.md

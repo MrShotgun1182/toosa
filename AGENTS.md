@@ -34,3 +34,8 @@
 - Use `$web-design-guidelines` when reviewing web UI changes for usability and accessibility. Review the affected files and follow the project's verification instructions.
 
 Skill sources are [Caveman](https://github.com/JuliusBrussee/caveman/tree/c1b12c1771c2314a7f2ea0ec7d503f50e323f6c4/skills/caveman), [Find Skills](https://github.com/vercel-labs/skills/tree/fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b/skills/find-skills), [Anti UI Slop](https://github.com/github/awesome-copilot/tree/8d5f0a6ce22af2bf95525d1a547fc59793f5cf9e/skills/anti-ui-slop), and [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937).
+
+## Deployment
+
+- Read and follow [.codex/deployment.md](.codex/deployment.md) for every project change and server update. Include deploy.md in every change set.
+- On an authorized production update, first run `git pull --ff-only origin main` in the clean main checkout, then reread deploy.md and the project instructions. Always write deploy-status.md locally, including on failure. Server reports are exempt from the commit and push rule.
