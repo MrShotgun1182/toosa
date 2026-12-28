@@ -38,7 +38,7 @@
 .stage .btn {
   font-weight: bold;
   padding: 10px 32px;
-  background: #bc4145;
+  background: #ff0000;
   color: white;
   box-shadow: none;
 }
@@ -120,11 +120,11 @@ header nav a:is(:hover, :focus-visible),
 }
 .btn,
 .brief .btn {
-  background: #bc4145;
+  background: #ff0000;
   color: white;
 }
 body .btn:hover {
-  background: #a53238;
+  background: #cc0000;
   color: white;
 }
 :focus-visible {
@@ -177,13 +177,13 @@ article figure.tiltable {
 }
 main article:first-child a {
   color: white;
-  background: #bc4145;
+  background: #ff0000;
   border: 0;
   border-radius: 30px;
   padding: 9px 24px;
 }
 main article:first-child a:hover {
-  background: #a53238;
+  background: #cc0000;
 }
 .end {
   background: #091b50;
@@ -227,7 +227,7 @@ footer {
     text-decoration: none;
   }
   .cta {
-    background: #bc4145;
+    background: #ff0000;
     border-radius: 30px;
     padding: 10px 24px;
   }
