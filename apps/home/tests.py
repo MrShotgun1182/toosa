@@ -31,6 +31,10 @@ class HomeTests(SimpleTestCase):
         self.assertContains(home, f'href="{reverse("order")}"')
         page = self.client.get(reverse("order"))
         self.assertContains(page, "id_phone")
+        self.assertContains(page, "/static/css/order.css")
+        self.assertContains(page, "/static/images/about-us-img2.jpeg")
+        self.assertContains(page, 'type="button" class="brief-link" data-start')
+        self.assertContains(page, "/static/brief.js")
         self.assertNotContains(page, "cinema.js")
 
     def test_landing_sections(self):
@@ -72,4 +76,3 @@ class OrderTests(TestCase):
         self.assertContains(self.client.get(inbox), order.name)
         detail = reverse("admin:home_animationorder_change", args=[order.pk])
         self.assertContains(self.client.get(detail), order.description)
-

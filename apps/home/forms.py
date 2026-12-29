@@ -10,8 +10,9 @@ class OrderForm(forms.ModelForm):
     class Meta:
         model = AnimationOrder
         fields = ("name", "phone", "description")
+        labels = {"description": "توضیح ایده"}
         widgets = {
-            "name": forms.TextInput(attrs={"autocomplete": "name"}),
+            "name": forms.TextInput(attrs={"autocomplete": "name", "placeholder": "نامت رو بنویس"}),
             "phone": forms.TextInput(attrs={
                 "type": "tel", "autocomplete": "tel", "dir": "ltr",
                 "placeholder": "0912 123 4567",
